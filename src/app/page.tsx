@@ -4,10 +4,10 @@ import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
 import Header from '@/components/Header';
 import LoadingMap from '@/components/LoadingMap';
-import InfoPanel from '@/components/InfoPanel';
+import MapSidebar from '@/components/MapSidebar';
 
 // Dynamically import Map component (Mapbox doesn't work with SSR)
-const TorontoMap = dynamic(() => import('@/components/TorontoMap'), {
+const EnhancedTorontoMap = dynamic(() => import('@/components/EnhancedTorontoMap'), {
   ssr: false,
   loading: () => <LoadingMap />,
 });
@@ -18,13 +18,13 @@ export default function Home() {
       {/* Header */}
       <Header />
 
+      {/* Sidebar */}
+      <MapSidebar />
+
       {/* Main Map */}
       <Suspense fallback={<LoadingMap />}>
-        <TorontoMap />
+        <EnhancedTorontoMap />
       </Suspense>
-
-      {/* Info Panel */}
-      <InfoPanel />
 
       {/* Footer Credits */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none">

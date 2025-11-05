@@ -104,4 +104,36 @@
       background-position: 0% 50%;
     }
   }
+
+  /* Map marker animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .neighborhood-marker {
+    z-index: 10;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .restaurant-marker {
+    z-index: 5;
+  }
+
+  .venue-marker {
+    z-index: 20;
+  }
+
+  /* Hover effects */
+  .scale-102 {
+    transform: scale(1.02);
+  }
+
+  .hover\:scale-102:hover {
+    transform: scale(1.02);
+  }
 }
