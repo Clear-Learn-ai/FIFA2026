@@ -21,6 +21,10 @@ export default function MapSidebar() {
     setShowTransit,
     showHotels,
     setShowHotels,
+    showFanZones,
+    setShowFanZones,
+    showTraffic,
+    setShowTraffic,
     selectedNeighborhood,
   } = useMapStore();
 
@@ -138,6 +142,20 @@ export default function MapSidebar() {
               active={showHotels}
               onToggle={() => setShowHotels(!showHotels)}
               color="#9D84B7"
+            />
+            <FilterToggle
+              label="Traffic Heatmap (Match Days)"
+              icon="🚦"
+              active={showTraffic}
+              onToggle={() => setShowTraffic(!showTraffic)}
+              color="#FF6B6B"
+            />
+            <FilterToggle
+              label="Fan Zones & Viewing Areas"
+              icon="🎉"
+              active={showFanZones}
+              onToggle={() => setShowFanZones(!showFanZones)}
+              color="#FFD93D"
             />
           </div>
         </Section>

@@ -7,6 +7,7 @@ interface MapStore {
   showTransit: boolean;
   showTraffic: boolean;
   showHotels: boolean;
+  showFanZones: boolean;
   selectedCuisines: string[];
 
   // UI state
@@ -21,6 +22,7 @@ interface MapStore {
   setShowTransit: (show: boolean) => void;
   setShowTraffic: (show: boolean) => void;
   setShowHotels: (show: boolean) => void;
+  setShowFanZones: (show: boolean) => void;
   toggleCuisine: (cuisine: string) => void;
   setSelectedNeighborhood: (id: string | null) => void;
   setSelectedRestaurant: (id: string | null) => void;
@@ -36,6 +38,7 @@ export const useMapStore = create<MapStore>((set) => ({
   showTransit: false,
   showTraffic: false,
   showHotels: false,
+  showFanZones: false,
   selectedCuisines: [],
   selectedNeighborhood: null,
   selectedRestaurant: null,
@@ -54,6 +57,7 @@ export const useMapStore = create<MapStore>((set) => ({
   setShowTransit: (show) => set({ showTransit: show }),
   setShowTraffic: (show) => set({ showTraffic: show }),
   setShowHotels: (show) => set({ showHotels: show }),
+  setShowFanZones: (show) => set({ showFanZones: show }),
 
   toggleCuisine: (cuisine) =>
     set((state) => ({
@@ -74,6 +78,7 @@ export const useMapStore = create<MapStore>((set) => ({
       showTransit: false,
       showTraffic: false,
       showHotels: false,
+      showFanZones: false,
       selectedCuisines: [],
     }),
 }));

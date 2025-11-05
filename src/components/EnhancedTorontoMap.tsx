@@ -7,6 +7,7 @@ import { TORONTO_NEIGHBORHOODS } from '@/data/neighborhoods';
 import { RESTAURANTS } from '@/data/restaurants';
 import { VENUES } from '@/data/matches';
 import { HOTELS } from '@/data/hotels';
+import { FAN_ZONES } from '@/data/fanZones';
 import { useMapStore } from '@/store/useMapStore';
 import {
   createNeighborhoodMarker,
@@ -15,6 +16,7 @@ import {
   MAPBOX_STYLE,
 } from '@/lib/mapStyles';
 import { addTransitLayers, removeTransitLayers } from '@/lib/transitRoutes';
+import { addTrafficHeatmap, removeTrafficHeatmap } from '@/components/TrafficHeatmap';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
 
@@ -26,7 +28,9 @@ export default function EnhancedTorontoMap() {
 
   const {
     showRestaurants,
+    showFanZones,
     showTransit,
+    showTraffic,
     showHotels,
     activeNeighborhoods,
     setSelectedNeighborhood,

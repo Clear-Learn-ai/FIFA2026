@@ -5,6 +5,8 @@ import { Suspense } from 'react';
 import Header from '@/components/Header';
 import LoadingMap from '@/components/LoadingMap';
 import MapSidebar from '@/components/MapSidebar';
+import MatchCountdown from '@/components/MatchCountdown';
+import Legend from '@/components/Legend';
 
 // Dynamically import Map component (Mapbox doesn't work with SSR)
 const EnhancedTorontoMap = dynamic(() => import('@/components/EnhancedTorontoMap'), {
@@ -20,6 +22,12 @@ export default function Home() {
 
       {/* Sidebar */}
       <MapSidebar />
+
+      {/* Match Countdown */}
+      <MatchCountdown />
+
+      {/* Legend */}
+      <Legend />
 
       {/* Main Map */}
       <Suspense fallback={<LoadingMap />}>
